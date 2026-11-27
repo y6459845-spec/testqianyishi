@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#182923">
+<title>测测你的潜意识最害怕失去什么</title>
+<style>
+:root{--ink:#20352d;--muted:#78877d;--paper:#f5f1e8;--card:#fffdf8;--gold:#b58b50;--line:#e8e0d1;--deep:#182923;--red:#a75e4e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.65}
+button{font:inherit;cursor:pointer}.shell{max-width:760px;margin:auto;padding:22px 18px 50px;min-height:100vh}
+.topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:2px;margin:5px 0 24px}
+.seal{border:1px solid var(--gold);color:var(--gold);padding:4px 9px;border-radius:3px;letter-spacing:1px}
+.hero{background:var(--deep);color:#f8f1e4;border-radius:18px;padding:34px 27px 30px;position:relative;overflow:hidden;box-shadow:0 15px 35px #26392d1c}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #b58b5040;border-radius:50%;width:230px;height:230px;right:-85px;top:-115px}.hero:after{width:170px;height:170px;right:-55px;top:-85px}
+.kicker{color:#d3b27d;font-size:12px;letter-spacing:4px}.hero h1{font-size:clamp(29px,6vw,43px);line-height:1.25;letter-spacing:2px;margin:15px 0 12px;font-weight:700}.hero p{color:#d0d8d0;font-size:14px;max-width:500px;margin:0 0 24px}.hero-meta{display:flex;gap:9px;flex-wrap:wrap}.pill{font-size:12px;border:1px solid #ffffff35;color:#e9e4d9;padding:5px 10px;border-radius:30px}
+.primary{background:var(--gold);color:#fff;border:0;padding:13px 25px;border-radius:7px;font-weight:600;letter-spacing:1px;box-shadow:0 5px 14px #0002}.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.note{font-size:12px;color:var(--muted);text-align:center;margin:17px auto 0}
+.panel{display:none}.panel.active{display:block;animation:rise .35s ease}@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;margin:12px 2px 10px;color:var(--muted);font-size:13px}.progress{height:6px;background:#e4ddcf;border-radius:20px;overflow:hidden;margin-bottom:26px}.bar{height:100%;width:0;background:linear-gradient(90deg,#8c9b7a,var(--gold));transition:width .3s}
+.question-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:27px 22px 22px;box-shadow:0 8px 25px #2d3d2d08}.q-index{font-size:12px;letter-spacing:3px;color:var(--gold)}.question-card h2{font-size:22px;line-height:1.5;margin:12px 0 7px}.sub{font-size:13px;color:var(--muted);margin:0 0 22px}
+.options{display:grid;gap:11px}.option{display:flex;align-items:center;gap:13px;text-align:left;width:100%;padding:14px 14px;border:1px solid var(--line);background:#fff;border-radius:10px;color:var(--ink);transition:.2s}.option:hover{border-color:#b9a47e;background:#fcfaf4}.option.selected{border:1.5px solid var(--gold);background:#f7f1e5}.letter{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:50%;background:#f0ece3;color:#8b795d;font-size:12px}.selected .letter{background:var(--gold);color:white}.option span:last-child{font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px}.secondary{border:1px solid var(--line);background:transparent;color:var(--muted);padding:11px 19px;border-radius:7px}.nav .primary{min-width:130px}
+.result-wrap{background:var(--card);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 12px 30px #26392d12}.result-banner{background:var(--deep);color:#f8f1e4;padding:29px 25px 27px;position:relative}.result-banner:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #b58b5055;border-radius:50%;right:-70px;top:-80px}.result-small{font-size:11px;letter-spacing:4px;color:#d1b17d}.result-banner h2{font-size:30px;line-height:1.35;margin:12px 0 7px}.result-banner p{color:#d2d9d2;font-size:13px;margin:0}.result-body{padding:24px}.quote{font-size:18px;line-height:1.7;color:#8e6938;border-left:3px solid var(--gold);padding:3px 0 3px 15px;margin:0 0 22px;font-weight:600}.section{margin:21px 0}.section h3{font-size:14px;letter-spacing:2px;margin:0 0 9px;display:flex;align-items:center;gap:9px}.section h3:before{content:"";width:17px;height:1px;background:var(--gold)}.section p{font-size:14px;color:#59665e;margin:0}.tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.tag{font-size:12px;color:#7a684a;background:#f3ecdf;padding:5px 10px;border-radius:30px}.scorebox{background:#f6f2e9;border-radius:10px;padding:14px;margin-top:20px}.scorebox strong{font-size:13px}.scoreline{display:flex;align-items:center;gap:9px;font-size:12px;color:#6d786f;margin-top:9px}.scoreline span:first-child{width:82px}.track{height:6px;background:#e4ddcf;border-radius:10px;flex:1;overflow:hidden}.fill{height:100%;background:#9b9877;border-radius:10px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.actions button{flex:1;min-width:130px}.share{background:var(--deep);color:#fff;border:0;padding:12px;border-radius:7px}.foot{text-align:center;font-size:11px;color:#9a9d91;margin-top:18px}
+@media(max-width:480px){.shell{padding:15px 13px 35px}.hero{padding:28px 21px}.question-card{padding:23px 16px 18px}.question-card h2{font-size:20px}.option{padding:13px 11px}.result-body{padding:20px 17px}.result-banner h2{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topline"><span>心象 · INNER LANDSCAPE</span><span class="seal">趣味心理小测</span></div>
+  <section id="home" class="panel active">
+    <div class="hero">
+      <div class="kicker">A JOURNEY INTO YOURSELF</div>
+      <h1>测测你的潜意识<br>最害怕失去什么</h1>
+      <p>有些在意，连自己都未必察觉。通过日常选择与情境反应，看看你内心深处最想守住的究竟是什么。</p>
+      <div class="hero-meta"><span class="pill">40道生活情境题</span><span class="pill">约5分钟</span><span class="pill">8种内在倾向</span></div>
+      <div style="margin-top:27px"><button class="primary" id="start">开始探索 →</button></div>
+    </div>
+    <p class="note">没有标准答案，请凭第一直觉选择。结果仅供娱乐与自我观察。</p>
+  </section>
+
+  <section id="quiz" class="panel">
+    <div class="quiz-head"><span id="progressText">第 1 / 40 题</span><span id="percent">2%</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="question-card">
+      <div class="q-index" id="qIndex">QUESTION 01</div>
+      <h2 id="prompt"></h2>
+      <p class="sub">选最接近你真实反应的一项，不必想太久。</p>
+      <div class="options" id="options"></div>
+    </div>
+    <div class="nav"><button class="secondary" id="prev">← 上一题</button><button class="primary" id="next">下一题 →</button></div>
+  </section>
+
+  <section id="result" class="panel">
+    <div class="result-wrap">
+      <div class="result-banner"><div class="result-small">YOUR INNER FEAR</div><h2 id="resultTitle"></h2><p id="resultSubtitle"></p></div>
+      <div class="result-body">
+        <p class="quote" id="quote"></p>
+        <div class="section"><h3>你的内在画像</h3><p id="traits"></p><div class="tagrow" id="tags"></div></div>
+        <div class="section"><h3>为什么会匹配到你</h3><p id="reason"></p></div>
+        <div class="section"><h3>你容易忽略的隐藏优势</h3><p id="strength"></p></div>
+        <div class="section"><h3>容易忽略的问题</h3><p id="blindspot"></p></div>
+        <div class="section"><h3>给你的趣味彩蛋</h3><p id="easter"></p></div>
+        <div class="scorebox"><strong>你的潜意识倾向分布</strong><div id="scores"></div></div>
+        <div class="actions"><button class="share" id="share">复制结果文案</button><button class="primary" id="again">重新测试 ↻</button></div>
+        <div class="foot">本测试为趣味内容，不构成专业心理评估或诊断。</div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+const dimensions = {
+ security:{name:"稳定与安全感",title:"你最害怕失去的，是安稳的生活",subtitle:"你需要一个可以放心停靠的地方。",quote:"“外面的世界再大，我也想有一盏确定为我亮着的灯。”",traits:"你对生活中的不确定性比较敏感。比起短暂的刺激，你更看重可预期的日常、可靠的关系和能够慢慢积累的生活基础。",reason:"你的选择多次指向风险控制、提前准备和对熟悉节奏的珍惜。对你而言，失去安全感不只是少了某样东西，更像是脚下的地面突然变得不稳。",strength:"你有很强的风险意识、责任感和长期规划能力。别人还在兴奋时，你已经看见了后续需要处理的问题。",easter:"你可能会把重要文件、备用方案和常用物品放在固定位置。别人觉得你谨慎，你觉得这叫减少生活里的意外。",blindspot:"当你太想确保万无一失时，可能会把一些值得尝试的机会也挡在门外。安全感不必来自所有事情都确定，也可以来自相信自己有能力应对变化。",tags:["稳健务实","重视承诺","风险意识强"]},
+ love:{name:"被爱与归属感",title:"你最害怕失去的，是重要之人的在乎",subtitle:"你想要的不是热闹，而是确定自己被放在心上。",quote:"“我不怕一个人走很远，我怕回头时再也没有熟悉的人。”",traits:"你很在意关系里的回应、陪伴与情感温度。你未必时时表达，但会留意语气、细节和对方有没有把你放在心上。",reason:"你在多个情境中优先考虑关系是否稳固、彼此是否理解。对你来说，真正难以接受的往往不是争执，而是曾经亲近的人渐渐变得陌生。",strength:"你善于共情、维系关系，也能捕捉别人忽略的情绪变化。你认真对待关系的能力，是一种珍贵的连接力。",easter:"你可能记得别人随口说过的小事，却不一定记得自己上次被好好夸奖是什么时候。",blindspot:"你有时会把别人的回应当成衡量自身价值的依据。关系需要经营，但也别忘了给自己稳定、持续的关照。",tags:["重感情","共情力强","珍惜陪伴"]},
+ control:{name:"掌控感与自主权",title:"你最害怕失去的，是对生活的掌控",subtitle:"你希望人生的方向盘，始终握在自己手里。",quote:"“我可以接受变化，但不想被命运随手推着走。”",traits:"你重视自主决定，不喜欢被安排、被催促或被迫接受不合理的规则。面对混乱，你会本能地想弄清状况、理顺步骤，再采取行动。",reason:"你的答案反复体现出对主动权、清晰边界和行动空间的重视。你不一定事事都要赢，但很难接受自己完全无能为力。",strength:"你具备组织、统筹和解决问题的能力。关键时刻，你往往能把一团乱麻拆成可执行的小步骤。",easter:"你嘴上说“都可以”，心里其实已经默默排好了三个方案，以及每个方案的备选方案。",blindspot:"当你习惯自己扛起所有事情，可能会很难开口求助。允许计划有弹性，并不代表失去主动权。",tags:["自主意识强","执行力","擅长规划"]},
+ freedom:{name:"自由与选择权",title:"你最害怕失去的，是选择人生的自由",subtitle:"你不想被一种生活、一种身份定义到底。",quote:"“我想要的不是逃离哪里，而是随时有重新选择的底气。”",traits:"你向往空间感和可能性，不喜欢被单一轨道困住。你愿意承担选择的后果，但希望那个选择首先是自己做出的。",reason:"你在涉及规则、变化和未来规划时，倾向于保留余地。比起眼前的确定，你有时更在意未来是否还有其他门可以打开。",strength:"你适应变化的能力较强，也愿意探索新路径。遇到旧方法失效时，你不容易把自己困在过去。",easter:"你收藏夹里可能躺着不少“以后想试试”的计划。它们不一定都会实现，但光是知道还有选择，就让你安心一点。",blindspot:"你可能因为太珍惜选择空间，而迟迟不愿投入一个方向。真正的自由有时也来自主动做出承诺。",tags:["独立自主","好奇心强","适应变化"]},
+ dignity:{name:"尊严与自我价值",title:"你最害怕失去的，是被尊重的感觉",subtitle:"你可以低调，但不愿意被轻视。",quote:"“我不需要所有人认可我，但至少不想被随意定义。”",traits:"你对公平、边界和他人的态度比较敏感。你可能不喜欢争辩，但当自己的努力被忽略、底线被触碰时，内心会留下很深的印记。",reason:"你的选择显示出对尊重、体面和自我评价的重视。你真正介意的未必是输赢，而是自己的价值被别人轻易抹去。",strength:"你有原则感和自我驱动力，也愿意为重要的事情坚持。你知道哪些事情不能为了讨好别人而放弃。",easter:"你可能会反复回想某次尴尬对话，然后在脑海里写出三个更漂亮的回答。放心，很多人都有这个隐藏技能。",blindspot:"你可能会把一次不被认可记很久，甚至因此错过表达真实需求的机会。尊重自己，也允许别人有不完美的表达。",tags:["原则感","自尊心强","追求公平"]},
+ failure:{name:"能力与成就感",title:"你最害怕失去的，是证明自己的机会",subtitle:"你在意的不是完美，而是不想辜负自己的可能性。",quote:"“我可以暂时没有掌声，但不想有一天发现自己从未认真试过。”",traits:"你对成长、能力和结果有一定要求。面对重要机会，你既期待又容易给自己压力，担心努力没有回报，也担心自己其实还能做得更好。",reason:"你的选择常常围绕进步、结果和机会成本展开。你害怕的可能不是一次失败，而是因为犹豫或放弃，错过本可以抵达的地方。",strength:"你有目标意识、复盘能力和持续精进的潜力。只要把注意力从证明自己转向积累能力，你会走得更稳。",easter:"你可能会在休息时突然想起一个待办事项，然后对自己说：“就看五分钟。”",blindspot:"你可能对自己要求过高，把休息误解成落后。成长不是每一天都要证明什么，稳定积累同样有力量。",tags:["目标导向","上进心","善于复盘"]},
+ identity:{name:"真实自我与独特性",title:"你最害怕失去的，是原本的自己",subtitle:"你希望被理解，但不想为了合群而变成另一个人。",quote:"“我愿意为世界调整步伐，但不想把自己弄丢。”",traits:"你在意内心是否认同自己的选择。你可能会观察环境、适度配合，但仍需要保留一块不被外界评价左右的私人空间。",reason:"你的回答体现出对真实表达、个人偏好和内在一致性的重视。你不一定追求与众不同，只是不希望生活久了，连自己真正喜欢什么都忘了。",strength:"你有自我觉察力、独立思考能力和创造性。你能从自己的感受出发，形成不完全依赖外界的判断。",easter:"你可能有一首不太愿意分享的歌、一家私藏的小店，或者一个只属于自己的小习惯。",blindspot:"你有时会过度保护自己的边界，让别人不容易真正靠近。保持真实，也可以同时保持开放和连接。",tags:["自我觉察","独立思考","有审美"]},
+ time:{name:"时间与重要机会",title:"你最害怕失去的，是再也回不来的时光",subtitle:"你比想象中更在意人生有没有真正展开。",quote:"“有些东西可以重新得到，只有时间不会回头。”",traits:"你对阶段变化、人生进度和错过的机会比较敏感。你会想象不同选择带来的另一种人生，也容易在某些时刻感到时间过得太快。",reason:"你的选择经常指向机会、体验和未来可能性。你想要的并不只是忙碌，而是希望回头看时，能确认自己没有一直停在原地。",strength:"你有较强的时间意识和行动动机，也愿意从经历中提炼意义。你能提醒自己：真正重要的事值得尽早开始。",easter:"你偶尔会突然整理相册或旧聊天记录，然后感叹：“原来已经过去这么久了。”",blindspot:"你可能太容易拿现在和理想进度比较。人生不是单一时间表，慢一点不等于错过。",tags:["珍惜时间","重视体验","有远见"]}
+};
+const questions = [
+["计划好的周末突然被临时打乱，你最先在意什么？",["接下来几天的安排都得重新调整","原本期待的相处时间泡汤了","为什么没有提前和我商量","又少了一次想做新尝试的机会"]],
+["手机里最让你舍不得删除的内容是什么？",["重要资料和生活记录","和重要的人留下的聊天与照片","自己做过的成果和记录","某段时期独属于自己的收藏"]],
+["到了一个陌生城市，你更愿意先做什么？",["确认交通、住宿和路线","找当地朋友或熟人聊聊","先研究地图，规划行动路线","随便走走，看看会遇到什么"]],
+["别人误解了你的意思，你通常会？",["尽快解释清楚，避免关系变僵","在意对方是不是因此疏远自己","希望对方尊重我的本意","不想纠缠，继续做自己的事"]],
+["面对一件重要但不确定的事情，你会？",["先准备好备用方案","找信任的人商量一下","把关键环节掌握在自己手里","评估是否值得冒险尝试"]],
+["你最难接受哪种遗憾？",["生活突然失去稳定","和重要的人渐行渐远","明明有能力却没能做到","从来没有勇气选择想要的生活"]],
+["朋友聚会时，你通常更像？",["照顾大家的安排和节奏","关注每个人有没有被冷落","自然承担组织和协调","聊到感兴趣的话题就特别投入"]],
+["当别人替你做决定时，你最可能？",["担心决定带来不可控的后果","在意对方有没有考虑我的感受","希望自己参与并掌握过程","觉得自己的选择空间被压缩"]],
+["你更愿意把钱花在哪类事情上？",["能提升生活稳定性的东西","能和重要的人留下回忆的体验","能提高效率或能力的工具","能打开新世界的旅行或尝试"]],
+["深夜突然睡不着，你脑海里更容易出现？",["未来生活会不会有变化","某段关系里的细节","没完成的目标和待解决的问题","如果当初选另一条路会怎样"]],
+["工作或学习遇到突发状况，你会先？",["确认影响范围，稳住局面","看看是否有人需要帮助","迅速分工，推动问题解决","尝试跳出旧方法找新办法"]],
+["你最希望别人怎样评价你？",["靠谱，让人放心","温暖，值得信赖","有能力，做事有结果","真实，有自己的想法"]],
+["如果必须暂时放弃一样东西，你最纠结的是？",["熟悉的生活节奏","亲密关系里的陪伴","正在争取的目标","自由安排时间的权利"]],
+["收到一条语气冷淡的消息，你会？",["先确认是不是有重要事情","想想是不是自己哪里做错了","直接问清楚，不喜欢猜","不让一条消息影响自己的安排"]],
+["做选择时，你最怕哪种情况？",["选错后生活变得不稳定","选择让重要的人失望","努力很久却没有结果","选完才发现还有更想走的路"]],
+["你更喜欢哪种生活状态？",["规律、有积蓄、有余地","有人分享日常、彼此惦记","不断成长，能看到进步","有空间探索，不被固定模式束缚"]],
+["看到同龄人取得很大进展，你第一反应是？",["想想自己未来是否也能稳定做到","替对方开心，也希望彼此都好","会反思自己还能提升什么","好奇对方走了怎样一条不同的路"]],
+["遇到不公平的对待，你通常？",["先保护自己的现实利益","最难受的是对方不顾情面","会明确表达边界和立场","不愿被这件事困住太久"]],
+["整理房间时，你最先处理什么？",["杂乱的生活用品和必需品","有纪念意义的旧物","影响效率、需要归档的东西","不再符合现在喜好的物品"]],
+["如果突然拥有一个完全空闲的月份，你会？",["把生活和财务安排得更妥当","多陪陪想见的人","学习一项能提升自己的技能","去陌生地方体验新生活"]],
+["你最不喜欢别人对你说哪句话？",["你想太多了，没必要准备","你根本不在乎别人","你做不到，别折腾了","大家都这样，你也照做吧"]],
+["当一段关系进入冷淡期，你更可能？",["希望先恢复正常的相处节奏","主动沟通，确认彼此的想法","弄清楚问题并决定如何处理","给彼此空间，不勉强维持"]],
+["你更容易被哪种故事打动？",["普通人靠坚持获得安稳生活","跨越距离仍然彼此珍惜","主角克服困难实现目标","主角挣脱束缚活出自己"]],
+["做一件新事情前，你通常？",["查清成本、流程和风险","问问有经验的人怎么做","设定目标，拆分执行步骤","先体验一下，再边做边调整"]],
+["你觉得最宝贵的个人资产是什么？",["稳定的生活基础","真诚且长久的关系","解决问题的能力","可以自由支配的人生"]],
+["当你犯了一个明显的错误，你最在意？",["它会不会影响之后的生活","会不会让别人对我失望","我为什么没把它做好","这件事会不会限制下一步选择"]],
+["你更愿意拥有哪种超能力？",["提前预知风险","感知他人的真实情绪","快速掌握复杂技能","随时开启一段新旅程"]],
+["你对“成功”的第一联想是？",["有稳定收入和安心的生活","有值得珍惜的人同行","做成自己真正想做的事","能按自己的意愿生活"]],
+["当你独处很久时，最希望得到什么？",["对未来更明确的安排","一个懂自己的人","重新找回前进的动力","不被打扰的自由空间"]],
+["面对过去的一段经历，你更常想起？",["当时缺少的准备和保障","那些陪伴过自己的人","当时没能做得更好的地方","当时没有尝试的另一种可能"]],
+["如果你必须搬去一个新地方，你会先考虑？",["收入、居住和生活配套","离重要的人有多远","那里有没有发展机会","能不能过上更喜欢的生活"]],
+["当别人向你求助时，你最自然的反应是？",["先判断自己能否稳妥帮上忙","只要关系重要就愿意陪伴","想办法把问题真正解决","尊重对方，也保留自己的边界"]],
+["你最希望未来的自己感谢现在的你什么？",["打下了可靠的生活基础","认真珍惜了重要的人","没有停止提升自己","勇敢做过自己的选择"]],
+["遇到长时间没有反馈的努力，你会？",["确认投入是否影响基本生活","找人聊聊，获得情感支持","调整方法，继续积累能力","重新判断这件事是否值得"]],
+["你更害怕哪一种“被困住”？",["被困在动荡、不确定的生活里","被困在没有温度的关系里","被困在无法成长的状态里","被困在无法选择的环境里"]],
+["看到旧照片，你通常会？",["想起当时的生活状态","想起照片里的人","想起那时自己做过的事","想起当时还有哪些路没走"]],
+["面对重要的告别，你更难受的是？",["熟悉的日常从此改变","再也不能像从前那样亲近","一起经历的计划没能实现","人生从此少了一种可能"]],
+["如果给现在的自己一句提醒，你会选？",["先把脚下的生活照顾好","别忽略真正关心你的人","别轻易否定自己的能力","别把人生过成只有一种答案"]],
+["你做完一件大事后，最想要的奖励是？",["终于可以安心休息一阵","和喜欢的人好好庆祝","看到成果被认可","去做一件一直想做的事"]],
+["多年以后回看这一生，你最希望没有失去？",["内心的安定和生活的底气","爱人与被爱的能力","持续成长、实现价值的可能","忠于自己并自由选择的勇气"]]
+];
+const mapping = ["security","love","control","freedom"];
+let answers = Array(questions.length).fill(null), current = 0;
+const $ = id => document.getElementById(id);
+function show(id){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
+$("start").onclick=()=>{current=0;renderQuestion();show("quiz")};
+function renderQuestion(){
+ const q=questions[current];$("progressText").textContent=`第 ${current+1} / ${questions.length} 题`;$("percent").textContent=Math.round((current+1)/questions.length*100)+"%";$("bar").style.width=((current+1)/questions.length*100)+"%";$("qIndex").textContent="QUESTION "+String(current+1).padStart(2,"0");$("prompt").textContent=q[0];
+ $("options").innerHTML="";
+ q[1].forEach((label,i)=>{const b=document.createElement("button");b.className="option"+(answers[current]===i?" selected":"");b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span></span>`;b.querySelector("span:last-child").textContent=label;b.onclick=()=>{answers[current]=i;renderQuestion()};$("options").appendChild(b)});
+ $("prev").style.visibility=current===0?"hidden":"visible";$("next").textContent=current===questions.length-1?"查看我的结果 →":"下一题 →";
+}
+$("prev").onclick=()=>{if(current>0){current--;renderQuestion()}};
+$("next").onclick=()=>{if(answers[current]===null){$("prompt").animate([{opacity:1},{opacity:.35},{opacity:1}],{duration:260});return}if(current<questions.length-1){current++;renderQuestion()}else showResult()};
+function showResult(){
+ const counts={security:0,love:0,control:0,freedom:0,dignity:0,failure:0,identity:0,time:0};
+ // Four answer positions map to eight dimensions in a balanced, rotating pattern.
+ answers.forEach((a,i)=>{const key=questionMap[i][a];counts[key]++});
+ const firstSeen={}; answers.forEach((choice,i)=>{const k=questionMap[i][choice];if(firstSeen[k]===undefined)firstSeen[k]=i;});
+ const ranked=Object.entries(counts).sort((a,b)=>b[1]-a[1] || (firstSeen[a[0]]??999)-(firstSeen[b[0]]??999));
+ const key=ranked[0][0],r=dimensions[key];
+ $("resultTitle").textContent=r.title;$("resultSubtitle").textContent=r.subtitle;$("quote").textContent=r.quote;$("traits").textContent=r.traits;$("reason").textContent=r.reason;$("strength").textContent=r.strength;$("blindspot").textContent=r.blindspot;$("easter").textContent=r.easter;
+ $("tags").innerHTML=r.tags.map(t=>`<span class="tag">${t}</span>`).join("");
+ $("scores").innerHTML=ranked.map(([k,v])=>`<div class="scoreline"><span>${dimensions[k].name}</span><div class="track"><div class="fill" style="width:${v/40*100}%"></div></div><b>${v}</b></div>`).join("");
+ window.resultText=`我的潜意识最害怕失去的是：${r.name}。${r.quote}\n你也来测测：测测你的潜意识最害怕失去什么`;
+ show("result");
+}
+$("again").onclick=()=>{answers=Array(questions.length).fill(null);current=0;renderQuestion();show("home")};
+$("share").onclick=async()=>{const btn=$("share");try{await navigator.clipboard.writeText(window.resultText);btn.textContent="已复制，去分享吧 ✓"}catch(e){const t=document.createElement("textarea");t.value=window.resultText;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();btn.textContent="已复制，去分享吧 ✓"}setTimeout(()=>btn.textContent="复制结果文案",2200)};
+
+// 每道题的四个选项映射到不同的潜在担忧；轮换维度，避免只靠单题决定结果。
+const pool=["security","love","control","freedom","dignity","failure","identity","time"];
+const questionMap=questions.map((_,i)=>{
+ const start=(i*3)%8;
+ return [0,1,2,3].map((_,j)=>pool[(start+j*2)%8]);
+});
+</script>
+</body>
+</html>
